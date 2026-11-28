@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Previo · Un défaut chez vous ? Un expert vous dit si c'est grave</title>
+<meta name="description" content="Décrivez le problème, ajoutez une photo. Un expert du bâtiment vous rappelle gratuitement : est-ce grave, que faire, qui appeler.">
+<meta property="og:title" content="Une fissure, une tache d&#x27;humidité ? Un expert vous dit si c&#x27;est grave">
+<meta property="og:description" content="Décrivez le problème, ajoutez une photo. Un expert du bâtiment vous rappelle gratuitement : est-ce grave, que faire, qui appeler.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1E4FD8">
+<link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 26 26' aria-hidden='true'><rect x='1.5' y='1.5' width='23' height='23' rx='6' fill='%231E4FD8'/><path d='M7 15.5h4v-4h4v-4h4' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+<header class="entete">
+<a class="marque" href="./"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="23" rx="6" fill="#1E4FD8"/><path d="M7 15.5h4v-4h4v-4h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Previo</a>
+<span class="entete-note">Un problème dans votre logement</span>
+</header>
+</div>
+<hr class="cordeau">
+<main>
+<div class="page">
+<section class="hero">
+<div class="hero-texte">
+<h1>Une fissure, une tache d'humidité&nbsp;? Un expert vous dit si c'est grave.</h1>
+<p class="chapo">Décrivez ce que vous voyez, ajoutez une photo si vous en avez une. Un expert du bâtiment vous rappelle gratuitement&nbsp;: ce que c'est, si ça peut attendre, et qui appeler.</p>
+<ul class="hero-points">
+<li>Un expert du bâtiment au bout du fil, pas un robot</li>
+<li>Appel gratuit et sans engagement</li>
+<li>Vous savez enfin s'il faut s'inquiéter ou non</li>
+</ul>
+</div>
+<form id="parcours" class="parcours" novalidate>
+<div class="parcours-etape" id="parcours-etape"><span id="etape-libelle">Étape 1 sur 3</span><span class="jauge"><span id="jauge"></span></span></div>
+<fieldset data-etape>
+<legend>Quel problème avez-vous remarqué&nbsp;?</legend>
+<div class="choix">
+<label><input type="radio" name="probleme" value="Une fissure" data-reponse data-requis> Une fissure</label>
+<label><input type="radio" name="probleme" value="De l&#x27;humidité ou des moisissures" data-reponse data-requis> De l&#x27;humidité ou des moisissures</label>
+<label><input type="radio" name="probleme" value="Une fuite ou une infiltration" data-reponse data-requis> Une fuite ou une infiltration</label>
+<label><input type="radio" name="probleme" value="Un sol ou un plafond qui bouge" data-reponse data-requis> Un sol ou un plafond qui bouge</label>
+<label><input type="radio" name="probleme" value="Un souci électrique" data-reponse data-requis> Un souci électrique</label>
+<label><input type="radio" name="probleme" value="Autre chose" data-reponse data-requis> Autre chose</label>
+</div>
+<div class="champ"><span class="etiquette">Depuis quand&nbsp;?</span>
+<div class="choix en-ligne">
+<label><input type="radio" name="depuis" value="Je viens de le voir" data-reponse data-requis> Je viens de le voir</label>
+<label><input type="radio" name="depuis" value="Quelques semaines" data-reponse data-requis> Quelques semaines</label>
+<label><input type="radio" name="depuis" value="Plusieurs mois" data-reponse data-requis> Plusieurs mois</label>
+<label><input type="radio" name="depuis" value="Ça s&#x27;aggrave" data-reponse data-requis> Ça s&#x27;aggrave</label>
+</div></div>
+<p class="erreur" role="alert" hidden></p>
+<div class="actions"><button type="button" class="btn btn-principal" data-action="suite">Continuer</button></div>
+</fieldset>
+<fieldset data-etape hidden>
+<legend>Parlez-nous de votre logement</legend>
+<div class="champ"><span class="etiquette">Type de logement</span>
+<div class="choix en-ligne">
+<label><input type="radio" name="logement" value="Maison" data-reponse data-requis> Maison</label>
+<label><input type="radio" name="logement" value="Appartement" data-reponse data-requis> Appartement</label>
+</div></div>
+<div class="champ"><label for="code_postal">Code postal</label><input type="text" id="code_postal" name="code_postal" inputmode="numeric" autocomplete="postal-code" maxlength="5" data-requis data-nom="Code postal" data-reponse></div>
+<div class="champ"><label for="description">Ce que vous voyez <span class="aide">(facultatif)</span></label><textarea id="description" name="description" maxlength="1500" placeholder="Par exemple : une fissure au-dessus de la fenêtre de la chambre, plus large qu'il y a deux mois." data-reponse></textarea></div>
+<div class="champ"><span class="etiquette">Photos <span class="aide">(facultatif, 3 au maximum)</span></span>
+<div class="depot"><input type="file" id="photos" accept="image/*" multiple><label for="photos" class="btn-photo">Ajouter des photos</label><span class="depot-liste" id="photos-liste" aria-live="polite">Aucune photo ajoutée. C'est facultatif.</span></div></div>
+<p class="erreur" role="alert" hidden></p>
+<div class="actions"><button type="button" class="btn btn-retour" data-action="retour">Retour</button><button type="button" class="btn btn-principal" data-action="suite">Continuer</button></div>
+</fieldset>
+<fieldset data-etape hidden>
+<legend>Où l'expert peut-il vous rappeler&nbsp;?</legend>
+<div class="champ"><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" autocomplete="given-name" data-requis data-nom="Prénom" maxlength="80"></div>
+<div class="deux">
+<div class="champ"><label for="telephone">Téléphone</label><input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel" maxlength="30"></div>
+<div class="champ"><label for="email">E-mail <span class="aide">(si vous préférez)</span></label><input type="email" id="email" name="email" autocomplete="email" maxlength="160"></div>
+</div>
+<div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+<label class="consentement"><input type="checkbox" name="consentement"> J'accepte que Previo utilise ces informations pour me rappeler au sujet de ma demande, et pour rien d'autre.</label>
+<p class="erreur" role="alert" hidden></p>
+<div class="actions"><button type="button" class="btn btn-retour" data-action="retour">Retour</button><button type="submit" class="btn btn-principal">Être rappelé gratuitement</button></div>
+<p class="sous-bouton">Appel gratuit et sans engagement.</p>
+</fieldset>
+<div id="fait" class="fait" hidden>
+<h3>C'est envoyé, merci.</h3>
+<p>Un expert regarde votre demande et vous rappelle pour vous dire ce qu'il en pense. Si une visite ou un artisan est nécessaire, il vous le dira.</p>
+<div class="offre">
+<span class="gratuit">Appel gratuit</span>
+<div id="offre-avant">
+<p style="margin-top:12px">Quand préférez-vous être appelé&nbsp;?</p>
+<div class="creneaux">
+<button type="button" data-creneau="ce_soir">Ce soir</button>
+<button type="button" data-creneau="demain_matin">Demain matin</button>
+<button type="button" data-creneau="demain_apres_midi">Demain après-midi</button>
+</div>
+</div>
+<p id="offre-apres" class="confirme" hidden style="margin-top:12px">Noté&nbsp;: l'expert vous appelle <span data-creneau-choisi></span>.</p>
+</div>
+</div>
+</form>
+</section>
+</div>
+
+<section class="bande bande-blanche">
+<div class="page">
+<h2>Ce qu'un expert regarde sur une photo</h2>
+<p class="intro">Une fissure n'est pas forcément grave, une petite tache peut l'être. L'expert lit des indices que l'œil non averti ne remarque pas.</p>
+<div class="regard">
+<svg viewBox="0 0 520 390" role="img" aria-labelledby="mur-titre">
+<title id="mur-titre">Façade avec une fissure en escalier sous une fenêtre et une tache d'humidité en pied de mur</title>
+<rect x="0" y="0" width="520" height="390" rx="14" fill="#DCE1DE"/>
+<g stroke="#C9D0CC" stroke-width="1.2">
+<line x1="0" y1="64" x2="520" y2="64"/><line x1="0" y1="128" x2="520" y2="128"/><line x1="0" y1="192" x2="520" y2="192"/><line x1="0" y1="256" x2="520" y2="256"/><line x1="0" y1="320" x2="520" y2="320"/>
+</g>
+<rect x="282" y="62" width="150" height="128" rx="3" fill="#B9C6CC" stroke="#17252D" stroke-width="3"/>
+<line x1="357" y1="62" x2="357" y2="190" stroke="#17252D" stroke-width="2.5"/>
+<rect x="272" y="190" width="170" height="11" fill="#F2F4F3" stroke="#17252D" stroke-width="2"/>
+<path d="M282 201 L268 201 L268 222 L246 222 L246 246 L222 246 L222 270 L196 270 L196 296 L170 296 L170 322" fill="none" stroke="#C8372D" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="420" cy="350" rx="78" ry="26" fill="#A9B5A3" opacity=".75"/>
+<ellipse cx="404" cy="356" rx="44" ry="15" fill="#8E9C88" opacity=".6"/>
+<rect x="0" y="372" width="520" height="18" fill="#9AA3A0"/>
+<g font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+<circle cx="234" cy="234" r="17" fill="#1E4FD8" stroke="#fff" stroke-width="3"/><text x="234" y="240" fill="#fff">1</text>
+<circle cx="452" cy="196" r="17" fill="#1E4FD8" stroke="#fff" stroke-width="3"/><text x="452" y="202" fill="#fff">2</text>
+<circle cx="470" cy="322" r="17" fill="#1E4FD8" stroke="#fff" stroke-width="3"/><text x="470" y="328" fill="#fff">3</text>
+</g>
+</svg>
+<ol class="legende">
+<li><div><h3>La forme de la fissure</h3><p>Une fissure fine et droite dans l'enduit est souvent superficielle. Une fissure en escalier qui suit les joints peut signaler un mouvement du sol.</p></div></li>
+<li><div><h3>Où elle part</h3><p>Les angles de fenêtres et de portes sont des points faibles. Une fissure qui s'élargit en partant d'un angle demande d'être surveillée.</p></div></li>
+<li><div><h3>Ce qu'il y a autour</h3><p>Une tache d'humidité en pied de mur, un enduit qui cloque ou un sol argileux à l'adresse changent complètement la lecture.</p></div></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="bande">
+<div class="page">
+<h2>Comment ça se passe</h2>
+<ol class="etapes">
+<li><h3>Vous décrivez le problème</h3><p>Trois questions et, si vous le voulez, une ou deux photos. Cela prend deux minutes.</p></li>
+<li><h3>Un expert vous rappelle</h3><p>Il regarde vos photos et votre adresse avant l'appel, puis vous explique ce qu'il voit, gratuitement.</p></li>
+<li><h3>Vous savez quoi faire</h3><p>Surveiller, faire venir un artisan, demander une expertise ou prévenir votre assurance. Vous décidez.</p></li>
+</ol>
+<div class="exemple">
+<p class="mention">Exemple de réponse, pour illustrer</p>
+<p class="demande">«&nbsp;Une fissure est apparue cet été au-dessus de la fenêtre de la chambre, elle part de l'angle.&nbsp;»</p>
+<div class="reponse">
+<p><strong>Ce que c'est probablement&nbsp;:</strong> un mouvement lié à la sécheresse, fréquent sur sol argileux.</p>
+<p><strong>Est-ce urgent&nbsp;:</strong> non, mais elle doit être surveillée. Un repère au crayon à chaque extrémité permet de voir si elle s'allonge.</p>
+<p><strong>Qui appeler&nbsp;:</strong> si elle s'élargit d'ici deux mois, un expert en visite. Pensez à vérifier si votre commune a été reconnue en catastrophe naturelle.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bande bande-blanche">
+<div class="page">
+<h2>Ce que nous faisons, et ce que nous ne faisons pas</h2>
+<div class="limites">
+<div><h3>Ce que vous obtenez</h3><ul><li>Un premier avis d'un professionnel du bâtiment</li>
+<li>Une explication claire de ce que vous voyez</li>
+<li>Le bon interlocuteur si une suite est nécessaire</li></ul></div>
+<div><h3>Ce que ce n'est pas</h3><ul><li>Pas une expertise officielle ni un rapport opposable</li>
+<li>Pas un diagnostic obligatoire</li>
+<li>Pas un devis de travaux</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="bande">
+<div class="page">
+<h2>Questions fréquentes</h2>
+<div class="faq">
+<details><summary>C'est vraiment gratuit&nbsp;?</summary><p>Oui. L'appel est gratuit et ne vous engage à rien. Si une visite sur place est utile, l'expert vous le dira et vous en indiquera le prix avant toute chose.</p></details>
+<details><summary>Qui me rappelle&nbsp;?</summary><p>Un expert du bâtiment indépendant, qui ne vend pas de travaux. Son rôle est de vous dire ce qu'il voit, pas de vous vendre une réparation.</p></details>
+<details><summary>Les photos sont-elles obligatoires&nbsp;?</summary><p>Non. Elles aident l'expert à préparer l'appel, mais une description suffit pour commencer.</p></details>
+<details><summary>Est-ce que cela remplace une expertise&nbsp;?</summary><p>Non. Un avis à partir de photos reste un premier regard. Certains défauts ne se voient qu'en visite, et l'expert vous le dira quand c'est le cas.</p></details>
+<details><summary>Mon assurance peut-elle intervenir&nbsp;?</summary><p>Cela dépend de l'origine du problème et de votre contrat. L'expert peut vous dire si cela vaut la peine de la prévenir.</p></details>
+</div>
+</div>
+</section>
+
+<section class="rappel">
+<div class="page">
+<h2>Ne restez pas avec le doute.</h2>
+<p>Deux minutes pour décrire le problème, un appel gratuit pour savoir s'il faut s'en inquiéter.</p>
+<a class="btn" href="#parcours">Décrire mon problème</a>
+</div>
+</section>
+</main>
+<footer class="page pied">
+<p><strong>Previo</strong>, service en cours de lancement à Nantes.</p>
+<p>Vos informations servent uniquement à vous rappeler au sujet de votre demande. Elles ne sont ni vendues ni transmises à un tiers sans votre accord. Pour les faire supprimer, écrivez-le simplement à l'expert lors de l'appel.</p>
+</footer>
+<script>window.PREVIO_CONFIG = {"lp": "sinistre", "offre": "appel_gratuit", "supabaseUrl": "https://nsoofvyroqbupdmmacon.supabase.co", "supabaseKey": ""};</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
